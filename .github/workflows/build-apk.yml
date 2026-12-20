@@ -22,7 +22,8 @@ jobs:
 
       - name: Extract project
         run: unzip -q TLPControl_source.zip
-
+      - name: Fix missing import
+        run: sed -i '/^package /a import android.graphics.drawable.GradientDrawable;' TLPControl/app/src/main/java/ru/thelightproject/control/MainActivity.java
       - name: Build APK
         run: gradle -p TLPControl assembleDebug
 
